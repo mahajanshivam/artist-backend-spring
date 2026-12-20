@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    # File-backed H2 in PostgreSQL compatibility mode so no Docker is needed locally.
+    url: jdbc:h2:file:./data/artistdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    show-sql: false
+
+app:
+  jwt:
+    # Base64-encoded DEV-ONLY secret (never use in production!).
+    # Generate a real prod key with: openssl rand -base64 32
+    secret: ZGV2LW9ubHktc2VjcmV0LWtleS1jaGFuZ2UtaW4tcHJvZHVjdGlvbi0yMDI2
+
+logging:
+  level:
+    com.shivam.artist_backend: DEBUG
+    org.springframework.security: INFO
